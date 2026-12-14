@@ -122,6 +122,8 @@ return array (
   'Members' => 'Mitglieder',
   'Edit' => 'Bearbeiten',
   'Download' => 'Download',
+  'Copy' => 'Kopieren',
+  'Copied!' => 'Kopiert!',
   'Delete' => 'Löschen',
   'Create new Squad' => 'Neuen Squad erstellen',
   'Edit Squad' => 'Squad bearbeiten',

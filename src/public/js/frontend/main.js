@@ -13,6 +13,37 @@ $(document).ready(function () {
         $(this).select();
     });
 
+    // copy the squad link to the clipboard, without clipboard access the link is only selected
+    $('#squads div.squad .copy-squad-xml').on('click', function () {
+        var button = $(this);
+        var input = button.closest('.input-group').find('.squad-xml');
+        var label = button.find('.copy-label');
+        if (button.data('copy') === undefined) {
+            button.data('copy', label.text());
+        }
+
+        var copied = function () {
+            label.text(button.data('copied'));
+            clearTimeout(button.data('reset'));
+            button.data('reset', setTimeout(function () {
+                label.text(button.data('copy'));
+            }, 2000));
+        };
+
+        var copyFromSelection = function () {
+            input.select();
+            if (document.execCommand('copy')) {
+                copied();
+            }
+        };
+
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(input.val()).then(copied, copyFromSelection);
+        } else {
+            copyFromSelection();
+        }
+    });
+
     // squad search box
     $('#squadSearch').on('keyup', function () {
         var searchTerm = $(this).val().toLowerCase();

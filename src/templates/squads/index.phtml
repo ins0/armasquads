@@ -58,7 +58,15 @@ $this->headTitle('My Squads');
             </div>
         </div>
         <div class="panel-body">
-            <input type="text" class="squad-xml form-control" value="<?= $this->escapeHtml('https://' . $this->host() . $this->url('squad-xml', ['id' => $squad->privateId])) ?>" readonly>
+            <div class="input-group">
+                <input type="text" class="squad-xml form-control" value="<?= $this->escapeHtml('https://' . $this->host() . $this->url('squad-xml', ['id' => $squad->privateId])) ?>" readonly>
+                <span class="input-group-btn">
+                    <button type="button" class="btn btn-default copy-squad-xml" data-copied="<?= $this->t('Copied!') ?>">
+                        <span class="fa fa-clipboard"></span>
+                        <span class="copy-label"><?= $this->t('Copy') ?></span>
+                    </button>
+                </span>
+            </div>
             <hr>
             <a class="btn btn-primary btn-sm" href="<?= $this->url('squad-edit', ['id' => $squad->id]) ?>">
                 <span class="fa fa-edit"></span>
