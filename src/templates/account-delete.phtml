@@ -1,0 +1,52 @@
+<?php
+/** @var Armasquads\View $this */
+/** @var list<string> $errors */
+/** @var list<Armasquads\Model\Squad> $squads squads the user owns */
+/** @var int $sharedSquadCount squads of other accounts the user edits */
+/** @var array<int, int> $memberCounts */
+/** @var array<int, int> $editorCounts */
+$this->headTitle('Delete Account');
+$user = $this->identity();
+?>
+<?= $this->formErrors($errors) ?>
+<div class="page-header">
+    <h1 id="type"><?= $this->t('Delete Account') ?></h1>
+</div>
+<div class="panel panel-danger">
+    <div class="panel-heading"><strong><?= $this->t('FRONTEND_ACCOUNT_DELETE_WARNING') ?></strong></div>
+    <div class="panel-body">
+        <ul>
+            <li><?= sprintf($this->t('FRONTEND_ACCOUNT_DELETE_ITEM_ACCOUNT'), '<strong>' . $this->escapeHtml($user->username) . '</strong>') ?></li>
+            <?php if ($squads !== []): ?>
+                <li>
+                    <?= $this->t('FRONTEND_ACCOUNT_DELETE_ITEM_SQUADS') ?>
+                    <ul>
+                        <?php foreach ($squads as $squad): ?>
+                            <?php $members = $memberCounts[$squad->id] ?? 0; ?>
+                            <?php $editors = $editorCounts[$squad->id] ?? 0; ?>
+                            <li>
+                                »<em><?= $this->escapeHtml($squad->tag) ?></em>« <strong><?= $this->escapeHtml($squad->name) ?></strong>,
+                                <?= $members ?> <?= $this->escapeHtml($this->translatePlural('Member', 'Members', $members)) ?><?php if ($editors > 0): ?>,
+                                <?= $editors ?> <?= $this->escapeHtml($this->translatePlural('Editor', 'Editors', $editors)) ?>
+                                <?php endif; ?>
+                            </li>
+                        <?php endforeach; ?>
+                    </ul>
+                </li>
+            <?php endif; ?>
+            <?php if ($sharedSquadCount > 0): ?>
+                <li><?= sprintf($this->t('FRONTEND_ACCOUNT_DELETE_ITEM_SHARED'), $sharedSquadCount) ?></li>
+            <?php endif; ?>
+        </ul>
+        <hr>
+        <form method="post" role="form" id="account-delete" action="<?= $this->url('account-delete') ?>">
+            <?= $this->csrfField() ?>
+            <div class="form-group">
+                <label class="control-label" for="password"><?= $this->t('FRONTEND_ACCOUNT_DELETE_CONFIRM_PASSWORD') ?></label>
+                <input type="password" name="password" id="password" class="form-control" value="" autocomplete="current-password">
+            </div>
+            <button type="submit" class="btn btn-danger delete-confirm"><span class="fa fa-trash"></span> <?= $this->t('Delete my account permanently') ?></button>
+            <a class="btn btn-default" href="<?= $this->url('account') ?>"><?= $this->t('Cancel') ?></a>
+        </form>
+    </div>
+</div>

@@ -98,6 +98,36 @@ final readonly class UserRepository
     }
 
     /**
+     * Deletes the account with its API key, its squads including their members and editors, and its editor rights on
+     * squads of other accounts.
+     *
+     * @return list<string> logos of the deleted squads, their files are not removed here
+     */
+    public function delete(int $id): array
+    {
+        $ownSquads = 'SELECT SQA_ID FROM sqa_squads_6d4c2s WHERE BEN_ID = ?';
+
+        $this->db->beginTransaction();
+
+        $logos = $this->db->prepare("SELECT SQA_Logo FROM sqa_squads_6d4c2s WHERE BEN_ID = ? AND SQA_Logo IS NOT NULL AND SQA_Logo != ''");
+        $logos->execute([$id]);
+        $logos = array_map(strval(...), $logos->fetchAll(PDO::FETCH_COLUMN));
+
+        $this->db->prepare("DELETE FROM sqa_squad_member_4de785 WHERE SQA_ID IN ($ownSquads)")->execute([$id]);
+        $this->db->prepare("DELETE FROM sqa_squad_editor WHERE BEN_ID = ? OR SQA_ID IN ($ownSquads)")->execute([$id, $id]);
+        $this->db->prepare('DELETE FROM sqa_squads_6d4c2s WHERE BEN_ID = ?')->execute([$id]);
+        $this->db->prepare('DELETE FROM api_keys_s83dks WHERE BEN_ID = ?')->execute([$id]);
+        $this->db->prepare('DELETE FROM ben_benutzer_91c48c WHERE BEN_ID = ?')->execute([$id]);
+
+        $this->db->commit();
+
+        // auth_user_role is MyISAM and would not be rolled back
+        $this->db->prepare('DELETE FROM auth_user_role WHERE user_id = ?')->execute([$id]);
+
+        return $logos;
+    }
+
+    /**
      * @param list<mixed> $params
      */
     private function fetchOne(string $sql, array $params): ?User

@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Armasquads\Tests\Validation;
 
+use Armasquads\Model\User;
+use Armasquads\Service\Passwords;
+use Armasquads\Validation\AccountDeletionInput;
 use Armasquads\Validation\EditorInput;
 use Armasquads\Validation\MemberInput;
 use Armasquads\Validation\RegistrationInput;
@@ -76,6 +79,23 @@ final class InputTest extends TestCase
         }
 
         self::assertTrue(EditorInput::validate('newfriend', [9], 1, [5])->isValid());
+    }
+
+    public function testAccountDeletionNeedsTheCurrentPassword(): void
+    {
+        $user = new User(1, 'Neo', 'neo@example.com', Passwords::hash('secret123'), false, null, null);
+
+        self::assertSame(['password' => [Validator::IS_EMPTY => 'ERROR_CHANGE_PASSWORD_ENTER_CURRENT']], AccountDeletionInput::validate($user, '')->errors());
+        self::assertSame(['password' => [Validator::INVALID_VALUE => 'ERROR_CHANGE_PASSWORD_WRONG']], AccountDeletionInput::validate($user, 'secret1234')->errors());
+        self::assertTrue(AccountDeletionInput::validate($user, 'secret123')->isValid());
+    }
+
+    public function testAccountDeletionAcceptsTheLegacyPasswordHash(): void
+    {
+        $user = new User(1, 'Neo', 'neo@example.com', md5('legacy1'), false, null, null);
+
+        self::assertTrue(AccountDeletionInput::validate($user, 'legacy1')->isValid());
+        self::assertFalse(AccountDeletionInput::validate($user, 'legacy2')->isValid());
     }
 
     public function testRegistrationRequiresAllFields(): void

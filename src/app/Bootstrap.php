@@ -49,7 +49,7 @@ final class Bootstrap
         $pages = new PageController($users, $squads, $config->publicPath . '/uploads/logos', $config->templatePath . '/news');
         $auth = new AuthController($users);
         $language = new LanguageController(new LoginHandoff(sys_get_temp_dir() . '/armasquads-login-handoff'), $users);
-        $account = new AccountController($users);
+        $account = new AccountController($users, $squads, $logos);
         $apiDocs = new ApiDocsController($keys);
         $squadPages = new SquadController($squads, $logos, $squadFiles, $users);
         $editors = new EditorController($squads, $users, $logos);
@@ -72,6 +72,7 @@ final class Bootstrap
                 $user->get('/home', [$pages, 'dashboard'])->setName('dashboard');
                 $user->get('/support', [$pages, 'support'])->setName('support');
                 $user->map(['GET', 'POST'], '/account', [$account, 'index'])->setName('account');
+                $user->map(['GET', 'POST'], '/account/delete', [$account, 'delete'])->setName('account-delete');
                 $user->get('/api', [$apiDocs, 'user'])->setName('user-api');
                 $user->get('/squads', [$squadPages, 'index'])->setName('squads');
                 $user->map(['GET', 'POST'], '/squads/create', [$squadPages, 'create'])->setName('squad-create');

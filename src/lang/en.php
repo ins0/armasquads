@@ -63,4 +63,11 @@ return array (
   'FRONTEND_REGISTER_REJECTED' => 'Your account could not be created. Please wait a moment and submit the form again.',
   'FRONTEND_REGISTER_USERNAME_TOO_LONG' => 'Your username can be at most 32 characters long.',
   'FRONTEND_REGISTER_USERNAME_LINK' => 'Your username must not contain a web address.',
+  'FRONTEND_ACCOUNT_DELETE_HINT' => 'You can delete your account with all its squads. Before anything is deleted you see what will be removed and have to confirm it.',
+  'FRONTEND_ACCOUNT_DELETE_WARNING' => 'Deleting your account cannot be undone. This is removed for good:',
+  'FRONTEND_ACCOUNT_DELETE_ITEM_ACCOUNT' => 'Your account %s with its email address, password and API key',
+  'FRONTEND_ACCOUNT_DELETE_ITEM_SQUADS' => 'Your squads with their members and logos. Their squad.xml links stop working, so the squads no longer show up in game:',
+  'FRONTEND_ACCOUNT_DELETE_ITEM_SHARED' => 'Your access to squads other accounts shared with you (%d). These squads are kept.',
+  'FRONTEND_ACCOUNT_DELETE_CONFIRM_PASSWORD' => 'To confirm, enter your current password',
+  'FRONTEND_ACCOUNT_DELETED' => 'Your account has been deleted.',
 );

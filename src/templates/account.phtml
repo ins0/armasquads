@@ -49,3 +49,8 @@ $user = $this->identity();
         </div>
     </fieldset>
 </form>
+<fieldset>
+    <legend><?= $this->t('Delete Account') ?></legend>
+    <p><?= $this->t('FRONTEND_ACCOUNT_DELETE_HINT') ?></p>
+    <a class="btn btn-danger" href="<?= $this->url('account-delete') ?>"><span class="fa fa-trash"></span> <?= $this->t('Delete Account') ?></a>
+</fieldset>

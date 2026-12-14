@@ -21,6 +21,8 @@ It works with Arma, Arma 2, Arma 2: Combined Operations and Arma 3.
 - **REST API:** version 1 with an API key per account. The documentation is on
   [armasquads.com/RESTful/api](https://armasquads.com/RESTful/api), a PHP client is available in
   [ins0/armasquads-api-restclient](https://github.com/ins0/armasquads-api-restclient).
+- **Account deletion:** users can delete their account themselves, with its squads, members, logos and API key. They
+  confirm with their password and a final question.
 - **Languages:** English and German.
 - **No emails:** the site does not send any emails.
 
